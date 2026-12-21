@@ -1,32 +1,221 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #f8f8f8;
+* {
     margin: 0;
-    padding: 20px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
 }
 
-h1 {
-    text-align: center;
-    color: #222;
+:root {
+    --primary: #3752ca;
+    --sold: #dc2626;
+    --avail: #16a34a;
+    --light: #f3f4f6;
+    --card: #fff;
+    --text: #1f2937;
+    --border: #e5e7eb;
 }
 
-.art-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
+body {
+    background: #f9fafb;
+    color: var(--text);
+    padding: 1rem;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
-.art-item {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
+header {
+    background: linear-gradient(135deg, #3752ca, #2563db);
+    color: white;
+    padding: 1.5rem;
+    border-radius: .75rem;
+    margin-bottom: 1.5rem;
 }
 
-.art-item img {
-    max-width: 100%;
-    height: auto;
+h1 {
+    font-size: 1.3rem;
+    margin-bottom: .25rem;
+}
+
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1rem;
+    border-radius: .6rem;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+.stat-num {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.search-bar, .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-bottom: .8rem;
+}
+
+input, select, button {
+    padding: .7rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    font-size: .95rem;
+}
+
+input {
+    flex: 1;
+    min-width: 200px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2a42b8;
+}
+
+.btn-gray {
+    background: #6b7280;
+}
+
+.btn-gray:hover {
+    background: #4b5563;
+}
+
+.artworks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.artwork-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: .2s;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.artwork-card.sold {
+    border-color: var(--sold);
+}
+
+.artwork-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.artwork-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artwork-body {
+    padding: 1rem;
+}
+
+.artwork-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: .4rem;
+}
+
+.artwork-meta {
+    font-size: .85rem;
+    color: #4b5563;
+    display: grid;
+    gap: .3rem;
+    margin-bottom: .6rem;
+}
+
+.price-line {
+    font-weight: 400;
+    color: #1e40af;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.status-avail {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-sold {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.load-more {
+    text-align: center;
+    margin: 1rem 0 2rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Lightbox Styles */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
     border-radius: 4px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
 }
